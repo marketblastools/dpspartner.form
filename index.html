@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Partnership Media Farm</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body{
+      background:
+      linear-gradient(rgba(5,10,25,0.92), rgba(5,10,25,0.95)),
+      url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      min-height:100vh;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:rgba(0,255,200,0.08);
+      filter:blur(120px);
+      top:-150px;
+      right:-100px;
+      border-radius:50%;
+      z-index:0;
+    }
+
+    .container{
+      width:100%;
+      max-width:1100px;
+      margin:auto;
+      padding:20px;
+      position:relative;
+      z-index:2;
+    }
+
+    /* HEADER */
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 25px;
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px;
+      margin-top:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo{
+      width:60px;
+      height:60px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#00ffd5,#00a2ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+      box-shadow:0 0 20px rgba(0,255,213,0.5);
+    }
+
+    .logo-text h1{
+      font-size:24px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .logo-text p{
+      color:#9ddcff;
+      font-size:13px;
+      margin-top:3px;
+    }
+
+    .status{
+      background:#00ff95;
+      color:#000;
+      padding:8px 15px;
+      border-radius:50px;
+      font-size:13px;
+      font-weight:bold;
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.08);}
+      100%{transform:scale(1);}
+    }
+
+    /* CARD */
+
+    .card{
+      margin-top:35px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:25px;
+      backdrop-filter:blur(18px);
+      padding:35px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .title h2{
+      font-size:34px;
+      margin-bottom:10px;
+      background:linear-gradient(to right,#00ffd5,#00a2ff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .title p{
+      color:#c5dfff;
+      font-size:10px;
+    }
+
+    /* FORM */
+
+    .form-group{
+      margin-bottom:20px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:10px;
+      font-size:14px;
+      color:#cce7ff;
+      font-weight:600;
+    }
+
+    input,
+    select{
+      width:100%;
+      padding:15px;
+      border:none;
+      outline:none;
+      border-radius:15px;
+      background:rgba(255,255,255,0.08);
+      color:#fff;
+      font-size:15px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.3s;
+    }
+
+    input:focus,
+    select:focus{
+      border-color:#00d5ff;
+      box-shadow:0 0 15px rgba(0,213,255,0.3);
+    }
+
+    option{
+      color:#000;
+    }
+
+    .price-box{
+      background:linear-gradient(135deg,#001f3f,#003e6b);
+      padding:25px;
+      border-radius:20px;
+      margin-top:25px;
+      border:1px solid rgba(0,255,255,0.2);
+      text-align:center;
+    }
+
+    .price-box h3{
+      font-size:17px;
+      color:#9fdcff;
+      margin-bottom:10px;
+    }
+
+    .price{
+      font-size:38px;
+      font-weight:bold;
+      color:#00ffd5;
+      text-shadow:0 0 20px rgba(0,255,213,0.4);
+    }
+
+    .terms{
+      margin-top:25px;
+      background:rgba(255,255,255,0.04);
+      padding:20px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .terms h4{
+      margin-bottom:10px;
+      color:#00d5ff;
+    }
+
+    .terms p{
+      font-size:13px;
+      line-height:1.7;
+      color:#d5e8ff;
+    }
+
+    .checkbox{
+      margin-top:18px;
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+    }
+
+    .checkbox input{
+      width:auto;
+      margin-top:5px;
+      transform:scale(1.2);
+    }
+
+    .submit-btn{
+      width:100%;
+      margin-top:30px;
+      padding:17px;
+      border:none;
+      border-radius:18px;
+      background:linear-gradient(135deg,#00ffd5,#00a2ff);
+      color:#00111d;
+      font-size:17px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(0,255,213,0.35);
+    }
+
+    .submit-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 15px 35px rgba(0,255,213,0.5);
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:25px;
+      color:#9cb9d8;
+      font-size:13px;
+    }
+
+    @media(max-width:768px){
+
+      .header{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+      }
+
+      .card{
+        padding:22px;
+      }
+
+      .title h2{
+        font-size:26px;
+      }
+
+      .price{
+        font-size:30px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-area">
+        <div class="logo">📱</div>
+
+        <div class="logo-text">
+          <h1>DPS PROJECT</h1>
+          <p>Partnership Phonefarm</p>
+        </div>
+      </div>
+
+      <div class="status">
+        ● ONLINE
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="card">
+
+      <div class="title">
+        <h2>REQUEST ORDER</h2>
+        <p>Lengkapi formulir pemesanan dengan data yang benar</p>
+      </div>
+
+      <form id="orderForm">
+
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+        </div>
+
+        <div class="form-group">
+          <label>Nomor Ponsel</label>
+          <input type="number" id="phone" placeholder="08xxxxxxxxxx" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="email@gmail.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Pilih Paket</label>
+
+          <select id="paket" required>
+            <option value="">-- Pilih Paket --</option>
+
+            <option value="Paket Starter|1500000">
+              Paket Starter Tools premium + study private - Rp 1.500.000
+            </option>
+
+            <option value="Paket Pro|3500000">
+              Paket Pro - °Premium tools °1x Phonebox 20 device °1x Flipper zero  °Study private (inc proxy unlimited sim card support)- Rp 3.500.000
+            </option>
+
+            <option value="Paket Bisnis|7500000">
+              Paket Bisnis - °Premium tools °2x Phonebox 20 device °flipper zero °Study Private (inc proxy unlimited simcard support) Rp 7.500.000
+            </option>
+
+            <option value="Paket Enterprise|15000000">
+              Paket Enterprise - °Premium tools °1x Phonebox 60 device °Fliper zero °Study private (inc Proxy unlimited sim card support) ° Rp 15.000.000
+            </option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Provider Bank</label>
+
+          <select id="bank" required>
+            <option value="">-- Pilih Bank --</option>
+            <option>BCA</option>
+            <option>BRI</option>
+            <option>BNI</option>
+            <option>MANDIRI</option>
+            <option>DANA</option>
+            <option>OVO</option>
+            <option>GOPAY</option>
+          </select>
+        </div>
+
+        <!-- PRICE -->
+        <div class="price-box">
+          <h3>Total Biaya Pembayaran</h3>
+          <div class="price" id="harga">
+            Rp 0
+          </div>
+        </div>
+
+        <!-- TERMS -->
+        <div class="terms">
+
+          <h4>Syarat & Ketentuan</h4>
+
+          <p>
+            • Semua data wajib diisi dengan benar.<br>
+            • Pemesanan hanya diproses setelah pembayaran dikonfirmasi.<br>
+            • Dilarang menggunakan sistem untuk aktivitas ilegal.<br>
+            • Data pelanggan dijaga kerahasiaannya.<br>
+            • Dengan melakukan order berarti menyetujui seluruh ketentuan layanan.
+          </p>
+
+          <div class="checkbox">
+            <input type="checkbox" id="check" required>
+
+            <label for="check">
+              Saya menyetujui syarat dan ketentuan yang berlaku.
+            </label>
+          </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+          SUBMIT </button>
+
+      </form>
+
+    </div>
+
+    <div class="footer">
+      © 2026 DPS PROJECT • Partnership Sistem
+    </div>
+
+  </div>
+
+  <script>
+
+    const paket = document.getElementById("paket");
+    const harga = document.getElementById("harga");
+
+    paket.addEventListener("change", function(){
+
+      if(this.value === ""){
+        harga.innerHTML = "Rp 0";
+        return;
+      }
+
+      let split = this.value.split("|");
+      let total = parseInt(split[1]);
+
+      harga.innerHTML = "Rp " + total.toLocaleString("id-ID");
+
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      let nama = document.getElementById("nama").value;
+      let phone = document.getElementById("phone").value;
+      let email = document.getElementById("email").value;
+      let paketValue = document.getElementById("paket").value;
+      let bank = document.getElementById("bank").value;
+      let check = document.getElementById("check").checked;
+
+      if(!check){
+        alert("Anda wajib menyetujui syarat & ketentuan.");
+        return;
+      }
+
+      let paketSplit = paketValue.split("|");
+
+      let paketNama = paketSplit[0];
+      let paketHarga = parseInt(paketSplit[1]).toLocaleString("id-ID");
+
+      let pesan =
+`*ORDER PHONE FARM*
+
+Nama : ${nama}
+Nomor : ${phone}
+Email : ${email}
+
+Paket : ${paketNama}
+Harga : Rp ${paketHarga}
+
+Provider Bank : ${bank}
+
+Status :
+Saya telah mengisi data dengan benar dan menyetujui syarat ketentuan.`;
+
+      // GANTI NOMOR WHATSAPP
+      let nomorAdmin = "6287757839224";
+
+      let url =
+`https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesan)}`;
+
+      window.open(url, "_blank");
+
+    });
+
+  </script>
+
+</body>
+</html>
